@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #060d24;
+  --color-navy-900: #0b1b4d;
+  --color-navy-800: #13276b;
+  --color-navy-700: #1c3894;
+  --color-volt-300: #ffe58a;
+  --color-volt-400: #ffd23f;
+  --color-volt-500: #ffc21a;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-navy-950);
+  background-image: radial-gradient(
+      60rem 32rem at 50% -12rem,
+      rgba(40, 84, 220, 0.4),
+      transparent 70%
+    ),
+    radial-gradient(
+      40rem 24rem at 100% 8rem,
+      rgba(255, 194, 26, 0.08),
+      transparent 70%
+    );
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Live map (Leaflet + OpenStreetMap) */
+.leaflet-container {
+  background: #0b1b4d;
+  font-family: inherit;
+}
+
+.leaflet-control-attribution {
+  background: rgba(6, 13, 36, 0.82) !important;
+  color: #94a3b8 !important;
+  font-size: 10px;
+}
+
+.leaflet-control-attribution a {
+  color: #e2e8f0 !important;
+}
+
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  background: #0b1b4d !important;
+  color: #e2e8f0 !important;
+  border-bottom-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.bijli-pin {
+  background: transparent;
+  border: 0;
+}
+
+.bijli-pin-dot {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  border-radius: 9999px;
+}
+
+.bijli-pin-dot[data-status="off"] {
+  background: #ef4444;
+  box-shadow: 0 0 0 2px rgba(254, 202, 202, 0.9), 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.bijli-pin-dot[data-status="on"] {
+  background: #22c55e;
+  box-shadow: 0 0 0 2px rgba(187, 247, 208, 0.9), 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.bijli-pin-dot[data-status="unknown"] {
+  background: #94a3b8;
+  box-shadow: 0 0 0 2px rgba(226, 232, 240, 0.75), 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.bijli-pin-dot[data-selected="true"] {
+  box-shadow: 0 0 0 3px #ffd23f, 0 0 18px rgba(255, 210, 63, 0.75);
+}
+
+.bijli-pin-dot[data-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 210, 63, 0.9);
+  animation: bijli-pin-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes bijli-pin-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
